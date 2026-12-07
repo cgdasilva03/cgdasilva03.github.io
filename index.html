@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Replace every [bracketed] placeholder and delete any section that does not apply to you. -->
+<title>Caio Dasilva | Data Science Portfolio</title>
+<meta name="description" content="Data science portfolio of Caio Dasilva: projects, analyses, and background.">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #1c2330;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --accent: #79c0ff;
+    --accent-2: #7ee787;
+    --mono: "JetBrains Mono", "IBM Plex Mono", "Courier New", Courier, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.7;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; outline: none; }
+
+  .container { width: min(960px, 92%); margin: 0 auto; }
+
+  /* ---------- Sticky navigation ---------- */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .brand { color: var(--text); font-weight: 700; letter-spacing: 0.5px; }
+  .brand:hover { text-decoration: none; color: var(--accent); }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font: inherit;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-link {
+    background: none;
+    border: none;
+    color: var(--text);
+    font: inherit;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .nav-link:hover, .nav-link.active { color: var(--accent); text-decoration: none; }
+  .nav-link.active { box-shadow: inset 0 -2px 0 var(--accent); }
+
+  .dropdown { position: relative; }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .dropdown:hover .dropdown-menu,
+  .dropdown.open .dropdown-menu { display: block; }
+
+  .dropdown-menu a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 4px;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .dropdown-menu a:hover, .dropdown-menu a:focus-visible {
+    background: var(--surface-2);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .caret { font-size: 11px; margin-left: 4px; }
+
+  /* ---------- Main views ---------- */
+  main { flex: 1; padding: 56px 0 64px; }
+
+  .view[hidden] { display: none; }
+
+  .eyebrow { color: var(--accent-2); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
+
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin: 12px 0 18px; color: #f0f6fc; }
+  h2 { font-size: 1.5rem; color: #f0f6fc; margin: 8px 0 16px; }
+  h3 { font-size: 1.05rem; color: #f0f6fc; margin-bottom: 6px; }
+
+  .lead { font-size: 1.05rem; color: var(--muted); max-width: 680px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+  .btn.solid { background: var(--accent); color: var(--bg); }
+  .btn.solid:hover { background: #a5d6ff; }
+
+  .section-head { margin-bottom: 28px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card p { color: var(--muted); font-size: 14px; flex: 1; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .tag {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .card-links { display: flex; gap: 16px; font-size: 14px; margin-top: 8px; }
+
+  .back { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+
+  article.project h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+
+  .project-section { margin-top: 36px; }
+  .project-section p, .project-section li { color: var(--text); }
+  .project-section ul { padding-left: 20px; }
+  .project-section li { margin-bottom: 6px; }
+
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    color: var(--accent-2);
+    margin: 14px 0;
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent-2);
+    background: var(--surface);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 18px 0;
+    color: var(--muted);
+  }
+
+  /* About */
+  .headshot {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 20px; }
+  .timeline li { margin-bottom: 22px; position: relative; }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline .when { color: var(--muted); font-size: 13px; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills span {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 28px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .footer-links { display: flex; gap: 20px; }
+  .footer-note { color: var(--muted); font-size: 13px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    .nav-toggle { display: block; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 4%;
+    }
+
+    .nav-links.open { display: flex; }
+
+    .nav-link { width: 100%; text-align: left; padding: 12px 8px; }
+
+    .dropdown-menu {
+      position: static;
+      box-shadow: none;
+      border: none;
+      background: var(--surface-2);
+      min-width: 0;
+      margin: 4px 0 8px;
+    }
+
+    .dropdown:hover .dropdown-menu { display: none; }
+    .dropdown.open .dropdown-menu { display: block; }
+
+    .about-grid { grid-template-columns: 1fr; }
+    main { padding: 40px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Main navigation">
+    <a href="#home" class="brand">Caio Dasilva</a>
+
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link" data-nav="home">Home</a></li>
+
+      <li class="dropdown" id="projects-dropdown">
+        <a href="#projects" class="nav-link" aria-haspopup="true" aria-expanded="false" data-nav="projects">
+          Projects<span class="caret">▾</span>
+        </a>
+        <ul class="dropdown-menu">
+          <li><a href="https://github.com/cgdasilva03/MLB-Pitch-Quality-Live-Dashboard" target="_blank" rel="noopener">Live MLB Pitch Dashboard</a></li>
+          <li><a href="https://github.com/cgdasilva03/MLB-Baseball-Agentic-Sport-Betting-Assistant" target="_blank" rel="noopener">Sports Betting Agent Panel (unfinished)</a></li>
+          <li><a href="https://github.com/cgdasilva03/Do-Politicians-Beat-the-Market" target="_blank" rel="noopener">Do Politicians Beat the Market</a></li>
+          <li><a href="https://github.com/cgdasilva03/AI-Stock-Analysis-Agent" target="_blank" rel="noopener">AI Stock Analysis Agent</a></li>
+          <li><a href="https://github.com/cgdasilva03/March-Madness-Bracket-Predictor" target="_blank" rel="noopener">March Madness Bracket Predictor</a></li>
+          <li><a href="#projects">All projects →</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="view container">
+    <p class="eyebrow">Applied and Computational Mathematics: Statistics</p>
+    <h1>Caio Dasilva</h1>
+    <p class="lead">
+      I build Python pipelines that turn messy data into clear answers, from live MLB pitch grading
+      to forecasting March Madness brackets. I'm an applied and computational mathematics student at
+      Brigham Young University.
+    </p>
+    <div class="btn-row">
+      <a href="#projects" class="btn solid">View Projects</a>
+      <a href="#about" class="btn">About Me</a>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS (grid) ============ -->
+  <section id="projects" class="view container" hidden>
+    <div class="section-head">
+      <p class="eyebrow">Selected Work</p>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Live MLB Pitch Dashboard</h3>
+        <p>A real-time dashboard that streams live MLB pitch data and grades every pitch on a 20-80 scale using a self-retraining model.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">LightGBM</span></div>
+        <div class="card-links">
+          <a href="https://github.com/cgdasilva03/MLB-Pitch-Quality-Live-Dashboard" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Sports Betting Agent Panel (unfinished)</h3>
+        <p>An MLB betting analysis agent built with Microsoft Agent Framework and Claude, with a backtest harness that scores its predictions against past games.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Claude</span><span class="tag">Backtesting</span><span class="tag">Multi-agent AI</span></div>
+        <div class="card-links">
+          <a href="https://github.com/cgdasilva03/MLB-Baseball-Agentic-Sport-Betting-Assistant" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Do Politicians Beat the Market</h3>
+        <p>An analysis of whether U.S. congressional stock trades outperform the S&amp;P 500 over 6- and 12-month horizons, built from disclosure filings, price data, and a Power BI dashboard.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Statistics</span></div>
+        <div class="card-links">
+          <a href="https://github.com/cgdasilva03/Do-Politicians-Beat-the-Market" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>AI Stock Analysis Agent</h3>
+        <p>A Streamlit app in which bull, bear, and judge AI agents debate a stock's price data and return a Buy, Hold, or Sell recommendation.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">OpenAI</span><span class="tag">Multi-agent AI</span></div>
+        <div class="card-links">
+          <a href="https://github.com/cgdasilva03/AI-Stock-Analysis-Agent" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>March Madness Bracket Predictor</h3>
+        <p>A Python pipeline that simulates NCAA tournaments from historical results and team efficiency ratings, reaching a 94th percentile finish in the 2026 bracket challenge.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Monte Carlo</span><span class="tag">Simulation</span></div>
+        <div class="card-links">
+          <a href="https://github.com/cgdasilva03/March-Madness-Bracket-Predictor" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Mapping the Wild</h3>
+        <p>A case study on what makes a National Park trail highly rated, using ANCOVA and baseline-adjusted park comparisons.</p>
+        <div class="tags"><span class="tag">R</span><span class="tag">ANCOVA</span><span class="tag">emmeans</span><span class="tag">Data storytelling</span></div>
+        <div class="card-links">
+          <a href="[writeup-url]" target="_blank" rel="noopener">Write-up →</a>
+          <a href="[github-url]" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="project-section">
+      <h2>Other</h2>
+      <p class="callout">I'm not posting the repositories for these projects, in order to preserve the academic integrity of BYU coursework.</p>
+      <ul>
+        <li><strong>Dijkstra's algorithm:</strong> shortest-path search with a priority queue, built on custom Edge and Graph classes, applied to ocean depth (bathymetry) data.</li>
+        <li><strong>Binary trees:</strong> doubly linked lists and binary search trees, with timing comparisons and tree drawing.</li>
+        <li><strong>Nearest neighbor search:</strong> exhaustive search and KD-trees, applied to a subset of handwritten digits (MNIST).</li>
+        <li><strong>Markov chains:</strong> a transition-matrix class with stationary distributions, applied to text corpora.</li>
+        <li><strong>Fourier transform:</strong> frequency analysis of recorded audio, including chord identification.</li>
+        <li><strong>SVD image compression:</strong> a truncated SVD implemented from scratch and used to compress images.</li>
+        <li><strong>Least squares and eigenvalues:</strong> least squares via QR decomposition, with line and ellipse fitting on real datasets.</li>
+        <li><strong>Image segmentation:</strong> graph Laplacians and spectral methods to find connected components and segment images.</li>
+        <li><strong>Facial recognition:</strong> a notebook-based recognition pipeline on the Faces94 dataset.</li>
+        <li><strong>SQL:</strong> built SQLite databases of students, majors, courses, and grades from CSV files, then wrote queries to answer questions about them, such as which students earned a B or who is taking Calculus. Also loaded and queried a database of US earthquake records and visualized the results.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / CV ============ -->
+  <section id="about" class="view container" hidden>
+    <img src="headshot.jpg" alt="Caio Dasilva smiling in a blue suit and patterned tie" class="headshot">
+    <div class="section-head">
+      <p class="eyebrow">Background</p>
+      <h2>About &amp; CV</h2>
+      <p class="lead">Applied and computational mathematics student at Brigham Young University (minor in Statistics), building Python tools for data analysis, machine learning, and sports analytics.</p>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <h3>Education &amp; Experience</h3>
+        <ul class="timeline" style="margin-top:16px;">
+          <li>
+            <div class="when">Expected Apr 2028</div>
+            <strong>B.S. Applied and Computational Mathematics (Minor: Statistics)</strong>
+            <div>Brigham Young University, Provo, UT</div>
+            <div>GPA 3.42. Coursework includes statistics and data analytics, Python programming, optimization, real analysis, and linear algebra.</div>
+          </li>
+          <li>
+            <div class="when">Apr 2026 – Present</div>
+            <strong>Operations Specialist</strong>
+            <div>BYU Athletics Built4Life Center, Provo, UT</div>
+            <div>Automated weekly academic reporting for 600+ student-athletes with a Python-based system, and presented weekly performance insights that inform student support decisions.</div>
+          </li>
+          <li>
+            <div class="when">Oct 2025 – Apr 2026</div>
+            <strong>Research Assistant to Dr. Dustin Breuning</strong>
+            <div>BYU Exercise Science Department, Provo, UT</div>
+            <div>Built Python tools that processed 10,000+ validated experimental measurements for footwear biomechanics research, and prototyped three modular running shoe designs.</div>
+          </li>
+        </ul>
+        <div class="btn-row">
+          <a href="resume.pdf" class="btn solid" download>Download Resume (PDF)</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Skill Matrix</h3>
+        <div class="skills" style="margin-top:16px;">
+          <span>Python</span>
+          <span>R</span>
+          <span>SQL</span>
+          <span>Machine Learning</span>
+          <span>Predictive Modeling</span>
+          <span>Data Analysis</span>
+          <span>Statistics</span>
+          <span>Streamlit</span>
+          <span>LightGBM</span>
+          <span>Portuguese (fluent)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="brand">Caio Dasilva</div>
+      <div class="footer-note">Applied and Computational Mathematics: Statistics · Provo, UT</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/caio-dasilva-231767250" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/cgdasilva03" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:cgdasilva03@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Simple hash router: #home, #projects, #about, #project/<id>
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const dropdown = document.getElementById('projects-dropdown');
+  const dropdownBtn = dropdown.querySelector('.nav-link');
+
+  function closeMenus() {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    dropdown.classList.remove('open');
+    dropdownBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function route() {
+    const hash = location.hash.slice(1) || 'home';
+    const [top, sub] = hash.split('/');
+    const targetId = top === 'project' && sub ? 'project-' + sub : top;
+    const target = document.getElementById(targetId) || document.getElementById('home');
+
+    document.querySelectorAll('.view').forEach(v => v.hidden = true);
+    target.hidden = false;
+
+    const navKey = top === 'project' ? 'projects' : (target.id === 'home' ? 'home' : top);
+    document.querySelectorAll('.nav-link[data-nav]').forEach(a => {
+      a.classList.toggle('active', a.dataset.nav === navKey);
+    });
+
+    closeMenus();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Mobile hamburger
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // Projects dropdown: click toggles (touch and keyboard); hover handled by CSS on desktop
+  dropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = dropdown.classList.toggle('open');
+    dropdownBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Close dropdown when clicking elsewhere
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+      dropdown.classList.remove('open');
+      dropdownBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenus();
+  });
+
+  window.addEventListener('hashchange', route);
+  route();
+</script>
+
+</body>
+</html>
